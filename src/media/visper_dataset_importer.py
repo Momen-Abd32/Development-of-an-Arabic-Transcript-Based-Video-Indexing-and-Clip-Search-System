@@ -62,7 +62,7 @@ def _read_metadata(metadata_dir: Path) -> dict[str, list[dict]]:
         raise FileNotFoundError(f"ViSpeR metadata directory not found: {metadata_dir}")
 
     metadata: dict[str, list[dict]] = {}
-    json_files = sorted(metadata_dir.glob("*.json"))
+    json_files = sorted(metadata_dir.rglob("*.json"))
     if not json_files:
         raise FileNotFoundError(f"No ViSpeR JSON metadata files found in {metadata_dir}")
 
