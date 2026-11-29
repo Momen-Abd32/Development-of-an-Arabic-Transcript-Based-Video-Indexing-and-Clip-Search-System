@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 from src.database.database_manager import DatabaseManager
 from src.media.media_catalog import MediaCatalog
