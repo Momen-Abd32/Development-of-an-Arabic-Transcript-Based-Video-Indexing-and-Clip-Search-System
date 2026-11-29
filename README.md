@@ -595,6 +595,28 @@ SADA is audio-only, so this integration supports archive-wide and
 selected-recording transcript search plus timestamped audio clip extraction.
 It does not provide original video frames for visual search or MP4 video clips.
 
+## Importing the ViSpeR Arabic Video Dataset
+
+A ViSpeR importer indexes the supplied Arabic clip labels against their original
+source MP4 timestamps. This keeps the full source videos available for playback,
+visual search, and MP4 clip extraction without running Whisper.
+
+See [ViSpeR dataset setup, metadata format, attribution, and license notes](docs/VISPER_DATASET.md).
+Place extracted JSON metadata in `data/external/visper/metadata/` and matching
+original files named `<video_id>.mp4` in `data/external/visper/videos/`.
+Start with a small validation run:
+
+```bash
+python scripts/import_visper_sample.py --max-videos 3 --dry-run
+python scripts/import_visper_sample.py --max-videos 3
+```
+
+The importer uses the original video timestamps and Arabic `label` fields;
+it does not require ViSpeR's separate lip-cropping/model-training dependencies.
+The published dataset card declares CC-BY-NC-2.0, and source-video reuse must
+also comply with the original uploader's rights and platform terms.
+
+
 ## Batch Importing a Media Dataset
 
 Place the media files in a local folder, external drive, or a directory that is accessible to the machine running the application. The importer scans subdirectories by default and supports the video and audio formats listed above.
